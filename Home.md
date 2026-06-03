@@ -2,7 +2,7 @@
 
 Welcome!
 
-This guide aims to help with setting up assets for custom characters and enemies. It will not cover every detail of how to draw, rig, animate, or generally “make stuff”. Instead, it focuses on the broader workflow to make it more aproachable to people so you dont need to discover everything on your own.
+This guide aims to help with setting up assets for custom characters and enemies. It will not cover every detail of how to draw, rig, animate, or generally “make stuff”. Instead, it focuses on the broader workflow to make it more approachable to people so you dont need to discover everything on your own.
 
 This means you will need to learn the basics of those tools on your own, but there are plenty of guides online, and you really do not need a deep understanding of everything. A lot of it can be looked up as you go.
 
