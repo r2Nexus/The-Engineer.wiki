@@ -40,3 +40,18 @@ Even if you decide not to follow my exact approach, I believe this guide should 
 
 6. **Optional Helper Scripts**  
    Covers optional Blender helper tools, such as texture reloading or material fixing, which can make repeated work less annoying.
+
+## Basic Workflow
+
+The workflow covered by this guide is roughly:
+
+1. Draw the character or enemy in separate parts.
+2. Export those parts as transparent images.
+3. Import the images into Blender as flat planes.
+4. Set up materials and transparency.
+5. Rig the planes using bones.
+6. Animate the character or enemy.
+7. Export the result.
+8. Import and test it in Megadot.
+9. Fix whatever inevitably breaks.
+10. Repeat until it works in-game.
