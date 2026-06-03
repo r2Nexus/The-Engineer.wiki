@@ -55,3 +55,5 @@ The workflow covered by this guide is roughly:
 8. Import and test it in Megadot.
 9. Fix whatever inevitably breaks.
 10. Repeat until it works in-game.
+
+Before you dive in id heavily recomend trying to setup just a very simple model to get the feel for everything. It doesnt need to be anything fancy, it can be just a glorified stickman, but it will give you a better feel for the benefits and limitations of this approach.
