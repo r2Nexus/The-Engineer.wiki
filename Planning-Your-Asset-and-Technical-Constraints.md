@@ -73,3 +73,4 @@ Follow these steps:
 7. Enable Ignore invisible layers
 8. Change format to PNG
 
+After it runs you should be left with bunch of separate images in your chosen folder.
