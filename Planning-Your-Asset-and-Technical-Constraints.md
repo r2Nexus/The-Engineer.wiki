@@ -74,3 +74,7 @@ Follow these steps:
 8. Change format to PNG
 
 After it runs you should be left with bunch of separate images in your chosen folder.
+
+For this workflow, I keep the exports as full-canvas images. This means every exported part keeps the same canvas size, even if most of the image is transparent.
+
+The upside is that everything lines up much more easily once imported into Blender. The downside is that transparent space still takes texture memory, so try to keep your canvas size and part count reasonable, but so long as you stay under about 25 parts it really shouldnt be an issue for any hardware that can actually run the game.
