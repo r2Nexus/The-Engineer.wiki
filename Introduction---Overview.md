@@ -32,14 +32,14 @@ Even if you decide not to follow my exact approach, I believe this guide should 
 3. [Rigging and Animating in Blender](Rigging-and-Animating-in-Blender)  
    Covers importing image parts as planes, setting up materials, organizing the model, rigging parts to bones, creating basic animations, and dealing with common Blender-specific issues.
 
-4. [Setting Up the Godot Scene](Setting-Up-the-Godot-Scene)  
+4. [Optional Helper Scripts](Optional-Helper-Scripts)  
+   Covers optional Blender helper tool which can make some parts less annoying.
+
+5. [Setting Up the Godot Scene](Setting-Up-the-Godot-Scene)  
    Covers bringing the exported asset into Godot / Megadot, checking that textures and animations work correctly, and preparing the scene for use in-game.
 
-5. [Troubleshooting](Troubleshooting)  
+6. [Troubleshooting](Troubleshooting)  
    A collection of common issues and fixes, such as broken transparency, textures not updating, animation import problems, parts moving strangely, or issues caused by accidental keyframes.
-
-6. [Optional Helper Scripts](Optional-Helper-Scripts)  
-   Covers optional Blender helper tools, such as texture reloading or material fixing, which can make repeated work less annoying.
 
 ## Basic Workflow
 
