@@ -147,6 +147,9 @@ The most useful ones for me were:
 * `Sinusoidal`
 * `Back`
 
+A super quick guide:
+[Idle Animations so easy your GRANDMA can do them. (blender tutorial)](https://www.youtube.com/watch?v=hC7HX0Rpfnw)
+
 ### Attack and Cast Animations
 
 For StS2-style combat, the animation should clearly communicate what the character is doing and should feel snappy.
