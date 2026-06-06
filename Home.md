@@ -18,7 +18,7 @@ Even if you decide not to follow my exact approach, I believe this guide should 
   Or any other art program of your choice. Ideally, you want something that can export layers or groups into multiple separate images.
 
 * **Blender**  
-  Optional, but this is what I used for rigging and animation. You can skip it if you really want to and do everything in Godot instead.
+  Used for rigging and animation. You can skip it if you really want to and do it directly in Godot instead.
 
 * **Megadot**  
   I mean yeah, it is necessary for modding the game, so you should already have it.
