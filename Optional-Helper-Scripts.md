@@ -395,16 +395,3 @@ if __name__ == "__main__":
 ```
 
 </details>
-
-## Notes
-
-This script is intentionally simple. It is not a full asset pipeline or a replacement for understanding what Blender is doing.
-
-It is mostly there to remove repeated busywork:
-
-* fixing imported materials,
-* making them unlit,
-* changing alpha cutoff,
-* reloading exported textures after edits.
-
-If something looks wrong after applying the settings, try selecting only one or two planes and testing the settings there first.
