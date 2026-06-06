@@ -10,7 +10,7 @@ Take the following steps:
 4. Find your Krita export folder
 5. Sort by date (should match your layer order in Krita)
 6. In the right side bar
-* * Enable Offset planes
-* * Pick Z-
-* * Offset 0.05 (Kinda the sweet spot)
-* * Orientation Align Y+
+** Enable Offset planes
+** Pick Z-
+** Offset 0.05 (Kinda the sweet spot)
+** Orientation Align Y+
