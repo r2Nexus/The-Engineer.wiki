@@ -126,7 +126,7 @@ Again, it does not need to be perfect. It just needs to be close enough that rot
 
 At this stage, your character may look slightly janky and possibly like they have scoliosis. That is fine. This is mostly just the base pose that your animations will start from.
 
-<img width="673" height="703" alt="obrazek" src="https://github.com/user-attachments/assets/08082dc3-f273-4691-800b-dba78b0e1698" />
+<img width="400" alt="obrazek" src="https://github.com/user-attachments/assets/08082dc3-f273-4691-800b-dba78b0e1698" />
 
 You can think of this as the character’s rough idle/rest pose.
 
