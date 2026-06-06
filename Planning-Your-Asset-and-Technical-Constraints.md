@@ -2,13 +2,13 @@
 
 This page will cover the technical side of drawing your character. For the most part your imaginations the limit, however due to the nature of 2D rig animation as well as cutting some corners for the sake of convinience, there are certain things you should keep in mind.
 
-# General setup
-## Canvas Size
+## General setup
+### Canvas Size
 For normal character id recommend something roughly around `800x1000`. The exact number doesnt really matter but id recommend leaving a little bit of padding around your character, mainly because it will suck if you decide you need to resize the canvas later.
 
 Additionally id strongly recommend keeping the size reasonable, you dont need 2k textures for character that will take maybe 1/8th of your screen at most. As such id recommend keeping it under `1600x1600` as you really shouldnt need this much detail.
 
-## Layer Organization
+### Layer Organization
 
 Ill be assuming you are using Krita but pretty much all respectable drawing software should have some equivalent of this and it should be mostly simmilar. If you decide to use something else Id recommend looking it up first to make sure you dont need to setup your layers differently. You can always export parts manually but it will be tedious and it will suck.
 
