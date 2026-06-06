@@ -124,11 +124,9 @@ After the rough placement, adjust the bones so they roughly align with the chara
 
 Again, it does not need to be perfect. It just needs to be close enough that rotations look reasonable when animated.
 
-At this stage, your character may look slightly janky and possibly like they have scoliosis. That is fine. This is mostly just the base pose that your animations will start from.
+At this stage, your character may look slightly janky and possibly like they have scoliosis. That is fine. This is mostly just the base pose that your animations will start from and it only needs to look good from the front.
 
 <img width="400" alt="obrazek" src="https://github.com/user-attachments/assets/08082dc3-f273-4691-800b-dba78b0e1698" />
-
-You can think of this as the character’s rough idle/rest pose.
 
 Before moving further, this is a good time to check:
 
