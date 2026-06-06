@@ -147,7 +147,8 @@ The most useful ones for me were:
 * `Sinusoidal`
 * `Back`
 
-A super quick guide:
+A super quick guide that does basically the same thing:
+
 [Idle Animations so easy your GRANDMA can do them. (blender tutorial)](https://www.youtube.com/watch?v=hC7HX0Rpfnw)
 
 ### Attack and Cast Animations
