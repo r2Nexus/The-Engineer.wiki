@@ -1,94 +1,165 @@
-# Rigging and Animating in Blender
-
-This page primarily covers tricks and tips for making the Blender part of the workflow as smooth as possible.
-
-It mainly focuses on the parts that are relevant to this specific workflow. You will still need to learn the Blender basics on your own. I will link some short guides I watched when learning this, but they might not be the best fit for everyone.
-
-The goal here is not to teach all of Blender. The goal is to get your exported character parts into Blender, organize them, rig them, animate them, and avoid some of the annoying issues I ran into.
-
-## Importing the Assets
-
-Assuming you set up your groups in Krita correctly, this should be a very smooth process.
-
-You should have a folder full of exported `.png` files, where each file represents one part of your character.
-
-Take the following steps:
-
-1. Go to `File`.
-2. Select `Import`.
-3. Select `Images as Planes`.
-4. Find your Krita export folder.
-5. Sort the files by date. This should hopefully match your layer/group order in Krita.
-6. Select all the parts you want to import.
-7. In the right sidebar/import settings:
-   * Enable `Offset Planes`.
-   * Pick `Z-`.
-   * Set `Offset` to around `0.05`.
-   * Set `Orientation` to `Align Y+`.
-
-Then import the images.
-
-If you click the `Y` on the rotation gizmo in the top-right corner, it should align the view nicely. Assuming everything went right, the model should look similar to how it looked in Krita.
-
-If you only see a bunch of grey rectangles, you probably need to change the viewport display settings. That is covered in the next section.
-
-The reason for using `Offset Planes` is that we are faking the 2D look by using unlit materials and an orthographic camera, which will not show depth in the final render. A small offset keeps the layers separated for easier rigging and gives you some wiggle room when animating, so you do not need to deal with parts intersecting as much.
-
-`0.05` felt like a good value for me, but you can go slightly higher if needed. It is enough to separate the planes, but not so much that the model becomes awkward to work with.
-
-If the order is wrong, you can manually move the planes later, but getting the import order correct saves a lot of time.
-
-## Fixing Object Preview
-
-By default, Blender may display the image planes as grey rectangles or make them hard to see clearly.
-
-In the top-right corner of the viewport, there are several viewport shading icons. Pick `Solid` mode, which is the full circle icon.
-
-Then open the dropdown next to it and use these settings:
-
-* `Lighting`: `Flat`
-* `Color`: `Texture`
-* `Outline`: `White`
-
-The white outline is optional, but I found it useful because it makes the individual planes easier to see while rigging and animating.
-
-## Fixing Materials
-
-The imported materials usually need some cleanup before they behave nicely for this workflow.
-
-I made a small Blender helper script called `StS2 Tool Kit` to make this less annoying. It adds a small `StS2` tab to the right side of the viewport.
-
-The tool can:
-
-* apply the recommended alpha/material settings,
-* make image materials unlit,
-* change texture filtering,
-* reload textures after you update the exported images.
-
-You can find the script here:
-
-[Optional Helper Scripts](Optional-Helper-Scripts#sts2-tool-kit)
-
-Enable the `Make Unlit` option and apply the settings. If you switch to rendered preview mode, the colors may look a bit washed out. This is because Blender’s default color management is set up for more realistic rendering. For this workflow, it is mostly just a Blender preview issue, and the result should look correct once exported to Godot.
-
 ## Rigging
 
-Rigging is relatively simple process but it can be a bit tedious. Ill roughly guide you through it but id still heavily recommend watching a guide, such as this one https://www.youtube.com/watch?v=DDeB4tDVCGY
+Rigging is a relatively simple process, but it can be a bit tedious. I will roughly guide you through the parts that matter for this workflow, but I still heavily recommend watching a proper Blender rigging guide first.
+
+One short guide I found useful:  
+[Rigging for impatient people - Blender Tutorial](https://www.youtube.com/watch?v=DDeB4tDVCGY)
+
+The basic idea is simple:
+
+* create an armature,
+* place bones where the joints should be,
+* parent your image planes to those bones,
+* optionally set up constraints / IK to make animation easier.
 
 ### Placing Bones
 
-Innitially id recomend just placing your bones when looking from your Y axis and getting them positioned "close enough". It doesnt need to be perfect, you just want your joints be in places that make sense.
+Initially, I recommend placing your bones while looking from the `Y` axis/front view. Get them positioned “close enough”. It does not need to be perfect. You just want the joints to be in places that make sense.
 
-Your weapon or another object bone shouldnt be paranted to anything. You can later "attach" it to your hand through bone constraints. Its not mandatory but it will make your life nicer when you decide you want your character to drop their weapon whenm they die. You can fix it retroactively with a slightly hacky aproach but it kinda sucks.
+For a humanoid character, you probably want bones for things like:
 
-### Adjusting
+* torso
+* waist / pelvis
+* neck
+* head
+* upper arms
+* lower arms
+* hands
+* upper legs
+* lower legs
+* feet
 
-Now you want to adjust the bones to roughlu align with the joints along the Y axes. It doesnt need to be perfect, once again it just has to be close enough. It will most likely look slightly jank and your character will have scoliosis but it doesnt really matter.
+You may also want extra bones for important objects, such as weapons, backpacks, tools, tails, or other large accessories.
 
-You can also make any other adjustments now, this will be acting as your "base" pose that your animations will start from. It will be roughly tour characters idle pose.
+For weapons or other held objects, I recommend keeping their bones separate at first instead of directly parenting them into the arm chain. You can later “attach” them to the hand through bone constraints.
+
+This is not mandatory, but it can make your life nicer later. For example, if you want the character to drop their weapon when they die, it is much easier if the weapon has its own separate control/bone setup. You can fix this retroactively, but it usually involves a slightly hacky approach and kind of sucks.
+
+### Adjusting the Bones
+
+After the rough placement, adjust the bones so they align with the character joints along the depth axis.
+
+Again, it does not need to be perfect. It just needs to be close enough that rotations look reasonable when animated.
+
+At this stage, your character may look slightly janky and possibly like they have scoliosis. That is fine. This is mostly just the base pose that your animations will start from.
+
+You can think of this as the character’s rough idle/rest pose.
+
+Before moving further, this is a good time to check:
+
+* Are the joints in places that make sense?
+* Are the arms and legs easy to pose?
+* Are important props separate?
+* Does the front view still look correct?
+* Are the bones named clearly?
+
+Good bone names make animation much easier later.
+
+Examples:
+
+* `upper_arm_L`
+* `lower_arm_L`
+* `hand_L`
+* `upper_arm_R`
+* `lower_arm_R`
+* `hand_R`
+* `weapon`
+* `head`
+* `torso`
+
+Avoid names like:
+
+* `Bone`
+* `Bone.001`
+* `Bone.002`
+* `thing`
+* `control_final`
+
+### Parenting Parts to Bones
+
+For most rigid cutout parts, you do not need complicated weight painting.
+
+A lot of pieces can simply be parented to a bone. This works well for parts that should move as solid pieces, such as hands, weapons, head, armor pieces, and most body segments.
+
+For simple rigid parts, the usual idea is:
+
+1. Select the image plane.
+2. Select the armature/bone.
+3. Parent the object to the bone.
+4. Test rotating the bone to make sure the part follows correctly.
+
+The exact Blender steps depend on how you set up your armature, so I recommend looking up a basic “parent object to bone” guide if you have not done it before.
+
+For this workflow, the important thing is that most parts are not meant to deform. They are mostly flat cutout pieces that rotate and move.
 
 ### Inverse Kinematics
 
-This is technically optional but it will make your life much nicer when animating. What it does is that it lets you just pose one bone and automatically resolves the remaining ones. I strongly recommend setting iy up for arms and legs as well as any other hard to animate parts such as tails or tentacles.
+This is technically optional, but it will make your life much nicer when animating.
 
-Once again theres a plenty of guides for this online but if you are comfortable "just sending it" id recommend watching this one www.youtube.com/watch?v=Pt3-mHBCoQk
+Inverse Kinematics, or IK, lets you move one control bone and have Blender automatically solve the remaining bones in the chain. Instead of manually rotating the upper arm and lower arm every time, you can move the hand control and let Blender figure out the bend.
+
+I strongly recommend setting up IK for:
+
+* arms
+* legs
+* tails
+* tentacles
+* other annoying multi-part chains
+
+This is useful for pretty all the animations you will be making.
+
+Once again, there are plenty of guides for this online, but if you are comfortable “just sending it”, this short one was useful to me:  
+[Blender 2.8 Inverse Kinematics In 2 Minutes!](https://www.youtube.com/watch?v=Pt3-mHBCoQk)
+
+## Animating
+
+This section will not teach animation from scratch. Instead, it covers habits that make the animations easier to use later in Godot / StS2.
+
+### Use the correct animation names
+
+Use the correct animation names from the start. This makes the later Godot setup much less annoying.
+
+You do not necessarily need all of these immediately. Id recommend starting with Idle as it will be the easiest and your other ones will transition to and from it.
+
+Animations you need:
+* `idle`
+* `attack`
+* `cast`
+* `hurt`
+* `die`
+
+### Idle Loop
+
+Your idle animation should be able to loop forever without an obvious pop.
+
+The easiest way to do this is to make your starting pose and then copying it over to the end of your timeline. Afterwards you add keyframe in the midle that slightly moves the main body up and shifts the limbs a little. You can even add some twist to the torso or head but id keep it subtle, it will make your chaarcter feel more lively.
+
+Also your animation will initally look stiff, but thats what Interpolation options are for. You can experiment with them and you might need to mix them between parts, but the most usefull ones are "Bezier", "Sinusoidal" and "Back". 
+
+### Attack and Cast Animations
+
+For StS2-style combat, the animation should clearly communicate what the character is doing and need to feel "snappy"
+
+As such you sholdnt bother with "smooth transitions", instead position your rig to where it needs to be on the first frame, then do the important motion quickly (3-5 frames) and then finally a brief transition to a roughly neutral position.
+
+The ending isnt as important because Godots animation trees allow you to smooth transition between animations.
+
+### Keep Animations Short
+
+You usually do not need super long animations.
+
+Long animations can look cool, but they can also make the character feel slow or awkward in combat. For most actions, a short readable animation is better than a long overly detailed one.
+
+Id recommend getting the timing right first and then polishing it further.
+
+## Exporting
+
+This is prretty straight forward. But id recommend organizing it a little bit.
+
+Id recommend the following setup in your mod project:
+* myCharacter
+* * scenes
+* * * models
+* * * * character <- you will export to here
+
+Now for the actual exporting you just want to export it in the glTf 2.0 format, default settings should work perfectly fine.
