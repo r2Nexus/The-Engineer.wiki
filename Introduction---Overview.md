@@ -1,14 +1,12 @@
-# Custom Character / Enemy Asset Workflow Guide
-
 Welcome!
 
-This guide aims to help with setting up assets for custom characters and enemies. It will not cover every detail of how to draw, rig, animate, or generally “make stuff”. Instead, it focuses on the broader workflow and the technical details that are useful to know when preparing assets for the game.
+This guide aims to help with setting up assets for custom characters and enemies in Blender. It will not cover every detail of how to draw, rig, animate, or generally “make stuff”. Instead, it focuses on the broader workflow and the technical details that are useful to know when preparing assets for the game.
 
 This means you will need to learn the basics of those tools on your own, but there are plenty of guides online, and you really do not need a deep understanding of everything. A lot of it can be looked up as you go.
 
-This guide specifically covers the workflow I used, but there are a lot of alternative approaches you can take. As long as Godot can load your assets, it does not really matter how they are made. You can technically do everything fully within Godot, but that is not the path I took.
+This guide specifically covers the workflow I used, but there are a lot of alternative approaches you can take. As long as Godot can load your assets, it does not really matter how they are made. You can technically do everything fully within Godot.
 
-Even if you decide not to follow my exact approach, I believe this guide should still contain useful information for anyone looking to get into custom character or enemy assets.
+Even if you decide not to follow my exact approach, I believe this guide should still contain useful information for anyone looking to get into custom character or enemy models.
 
 <img width="950" alt="Combat screenshot" src="https://github.com/user-attachments/assets/dfb96858-2b07-49aa-bea3-e7b89da85b56" />
 
@@ -25,7 +23,7 @@ Even if you decide not to follow my exact approach, I believe this guide should 
 
 ## Table of Contents
 
-1. [Introduction / Overview](Home)  
+1. [Introduction / Overview](Introduction---Overview)  
    The page you are reading right now. Covers the goal of the guide, the tools used, and the basic idea behind the workflow.
 
 2. [Planning Your Asset and Technical Constraints](Planning-Your-Asset-and-Technical-Constraints)  
