@@ -58,6 +58,6 @@ The workflow covered by this guide is roughly:
 9. Fix whatever inevitably breaks.
 10. Repeat until it works in-game.
 
-This workflow is mostly based around simple 2D cutout-style animation. Most parts are treated as flat image planes that rotate, move, or scale. More advanced deformation, like bendy robes, ribbons, tails, or tentacles, is possible, but it requires more setup and is not the main focus of the basic workflow.
+This workflow is mostly based around simple 2D cutout-style animation. Most parts are treated as flat image planes that rotate, move, or scale. More advanced deformation, like bendy robes, ribbons, tails, or tentacles, are possible, but it require bit more setup in Blender and wont be covered in this guide.
 
-If this is your first time making a custom character or enemy asset, I strongly recommend keeping the first version simple. Get a basic model moving in-game first, then worry about polish, extra details, helper scripts, or optimization later.
+If this is your first time making a custom character or enemy asset, I strongly recommend keeping the first version simple. Get a basic model moving in-game first, then worry about polish and extra details.
