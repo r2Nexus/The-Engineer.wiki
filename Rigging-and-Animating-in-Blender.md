@@ -24,11 +24,15 @@ Take the following steps:
    * Set `Offset` to around `0.05`.
    * Set `Orientation` to `Align Y+`.
 
+<img width="950" alt="obrazek" src="https://github.com/user-attachments/assets/b7e4b747-1a48-4ddf-add3-42adfbd863ee" />
+
 Then import the images.
 
 If you click the `Y` on the rotation reference in the top right, it should perfectly align your view. Assuming everything went right, it should look the same as it does in Krita.
 
 If it is just a bunch of grey rectangles, you will need to change viewport settings. I will cover that in the next section.
+
+<img width="774" alt="obrazek" src="https://github.com/user-attachments/assets/efc14068-92e5-450a-867a-004c5f8f2094" />
 
 The reason for using `Offset Planes` is that we will be faking the 2D look by using unlit materials and an orthographic camera, which will not show the depth. A small offset keeps the layers separated for easier rigging and gives you some wiggle room when animating, so you do not need to deal with things intersecting as much.
 
