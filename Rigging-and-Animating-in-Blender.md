@@ -69,4 +69,4 @@ You can find the script here:
 
 [Optional Helper Scripts](Optional-Helper-Scripts#sts2-tool-kit)
 
-Enable the "Make Unlit" option and apply the settings. Now if you swap to the Render preview mode, it should look correct but with bit washed out colors. Thats because by default Blenders color mode is set up for realistic rendering. This is purely visual thing within blander and it will look correct when exported to Godot. As such I dont care enough to fix it.
+Enable the `Make Unlit` option and apply the settings. If you switch to rendered preview mode, the colors may look a bit washed out. This is because Blender’s default color management is set up for more realistic rendering. For this workflow, it is mostly just a Blender preview issue, and the result should look correct once exported to Godot.
