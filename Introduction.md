@@ -39,7 +39,7 @@ Even if you decide not to follow my exact approach, I believe this guide should 
    Covers bringing the exported asset into Godot / Megadot, checking that textures and animations work correctly, and preparing the scene for use in-game.
 
 6. [Troubleshooting](Troubleshooting)  
-   A collection of common issues and fixes, such as broken transparency, textures not updating, animation import problems, parts moving strangely, or issues caused by accidental keyframes.
+   Not made yet, plant to add a list of common issues/jank i ran in to
 
 ## Basic Workflow
 
