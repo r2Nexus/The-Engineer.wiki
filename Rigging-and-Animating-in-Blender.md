@@ -1,3 +1,41 @@
+This page primarily covers tricks and tips for making the Blender part of the workflow as smooth as possible.
+
+As such, it will mainly focus on the parts that are relevant to this specific workflow. You will still need to learn the Blender basics on your own. I will link some short guides I watched when learning this, but they might not be the best fit for everyone.
+
+The goal here is not to teach all of Blender. The goal is to get your exported character parts into Blender, organize them, rig them, animate them, and avoid some of the annoying issues I ran into.
+
+## Importing the Assets
+
+Assuming you set up your groups in Krita correctly, this should be a very smooth process.
+
+You should have a folder full of exported `.png` files, where each file represents one part of your character.
+
+Take the following steps:
+
+1. Go to `File`.
+2. Select `Import`.
+3. Select `Images as Planes`.
+4. Find your Krita export folder.
+5. Sort the files by date. This should hopefully match your layer/group order in Krita.
+6. Select all the parts you want to import.
+7. In the right sidebar/import settings:
+   * Enable `Offset Planes`.
+   * Pick `Z-`.
+   * Set `Offset` to around `0.05`.
+   * Set `Orientation` to `Align Y+`.
+
+Then import the images.
+
+If you click the `Y` on the rotation reference in the top right, it should perfectly align your camera/view. Assuming everything went right, it should look the same as it does in Krita.
+
+If it is just a bunch of grey rectangles, you will need to change viewport settings. I will cover that in the next section.
+
+The reason for using `Offset Planes` is that we will be faking the 2D look by using unshaded materials and an orthographic camera, which will not show the depth. A small offset keeps the layers separated for easier rigging and gives you some wiggle room when animating, so you do not need to deal with things intersecting as much.
+
+`0.05` felt like a good value for me, but you can go slightly higher if you think you need to. It is enough to separate the planes, but not so much that the model becomes awkward to work with.
+
+If the order is wrong, you can manually move the planes, but getting the import order correct saves a lot of time.
+
 ## Rigging
 
 Rigging is a relatively simple process, but it can be a bit tedious. I will roughly guide you through the parts that matter for this workflow, but I still heavily recommend watching a proper Blender rigging guide first.
