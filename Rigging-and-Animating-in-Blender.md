@@ -69,24 +69,4 @@ You can find the script here:
 
 [Optional Helper Scripts](Optional-Helper-Scripts#sts2-tool-kit)
 
-### Tool Options
-
-* `Alpha Threshold`  
-  Controls how much transparency gets cut off. Lower values keep softer edges. Higher values make cleaner but sharper cutouts.
-
-* `Texture Filtering`  
-  Controls how Blender displays the image textures. `Linear` is usually fine for this workflow.
-
-* `Selected Objects Only`  
-  If enabled, the tool only affects materials used by selected objects. If disabled, it affects all materials it can find.
-
-* `Make Materials Unlit`  
-  Rebuilds the image materials as simple unlit materials. This is useful because the final character should look like flat 2D art rather than a shaded 3D object.
-
-### Buttons
-
-* `Apply Material Settings`  
-  Applies the selected material settings.
-
-* `Reload Images`  
-  Reloads external image files and reapplies the current material settings. This is useful when you update the exported images from Krita and want Blender to refresh them.
+Enable the "Make Unlit" option and apply the settings. Now if you swap to the Render preview mode, it should look correct but with bit washed out colors. Thats because by default Blenders color mode is set up for realistic rendering. This is purely visual thing within blander and it will look correct when exported to Godot. As such I dont care enough to fix it.
