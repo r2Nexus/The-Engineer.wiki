@@ -52,6 +52,8 @@ Then open the dropdown next to it and use these settings:
 * `Color`: `Texture`
 * `Outline`: `White`
 
+<img width="388" height="706" alt="obrazek" src="https://github.com/user-attachments/assets/6e1d53ba-591e-41d1-bf0a-a1362e06dd00" />
+
 The white outline is optional, but I found it useful because it makes the individual planes easier to see while rigging and animating.
 
 ## Fixing Materials
@@ -72,6 +74,8 @@ You can find the script here:
 [Optional Helper Scripts](Optional-Helper-Scripts#sts2-tool-kit)
 
 Enable the `Make Unlit` option and apply the settings. If you switch to rendered preview mode, the colors may look a bit washed out. This is because Blender’s default color management is set up for more realistic rendering.
+
+<img width="582" height="693" alt="obrazek" src="https://github.com/user-attachments/assets/34c608b0-0140-4c0a-ba65-3e95c17c82b6" />
 
 For this workflow, this is mostly just a Blender preview issue. The important part is that the materials are unlit, transparent, and export correctly to Godot.
 
