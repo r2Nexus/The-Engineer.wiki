@@ -112,6 +112,8 @@ For a humanoid character, you probably want bones for things like:
 
 You may also want extra bones for important objects, such as weapons, backpacks, tools, tails, or other large accessories.
 
+<img width="799" height="700" alt="obrazek" src="https://github.com/user-attachments/assets/4520e15c-5c9f-44ef-a241-64a8c44fa876" />
+
 For weapons or other held objects, I recommend keeping their bones separate at first instead of directly parenting them into the arm chain. You can later “attach” them to the hand through bone constraints.
 
 This is not mandatory, but it can make your life nicer later. For example, if you want the character to drop their weapon when they die, it is much easier if the weapon has its own separate control/bone setup. You can fix this retroactively, but it usually involves a slightly hacky approach and kind of sucks.
@@ -123,6 +125,8 @@ After the rough placement, adjust the bones so they roughly align with the chara
 Again, it does not need to be perfect. It just needs to be close enough that rotations look reasonable when animated.
 
 At this stage, your character may look slightly janky and possibly like they have scoliosis. That is fine. This is mostly just the base pose that your animations will start from.
+
+<img width="673" height="703" alt="obrazek" src="https://github.com/user-attachments/assets/08082dc3-f273-4691-800b-dba78b0e1698" />
 
 You can think of this as the character’s rough idle/rest pose.
 
