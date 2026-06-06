@@ -8,6 +8,8 @@ For normal character id recommend something roughly around `800x1000`. The exact
 
 Additionally id strongly recommend keeping the size reasonable, you dont need 2k textures for character that will take maybe 1/8th of your screen at most. As such id recommend keeping it under `1600x1600` as you really shouldnt need this much detail.
 
+<img width="400" alt="character model" src="https://github.com/user-attachments/assets/e880c3fe-73f0-4fef-8973-e8a9fd4c6b2e" />
+
 ### Layer Organization
 
 Ill be assuming you are using Krita but pretty much all respectable drawing software should have some equivalent of this and it should be mostly simmilar. If you decide to use something else Id recommend looking it up first to make sure you dont need to setup your layers differently. You can always export parts manually but it will be tedious and it will suck.
@@ -23,6 +25,8 @@ Simplified example:
 * arm_upper_L
 
 You can technically change it later but that will require you to mess with Blender materials. The order of the groups "doesnt matter" but you want to think about which parts should be infornt of what when animated. You will need to manually re-do this order in blender so it is useful to have it as a guide.
+
+<img width="550" alt="obrazek" src="https://github.com/user-attachments/assets/b96d37e0-5980-42a1-80cd-fca41554706e" />
 
 ### What shuld and shouldnt be separate
 The main question is:
@@ -72,6 +76,8 @@ Follow these steps:
 6. Enable Groups as layers
 7. Enable Ignore invisible layers
 8. Change format to PNG
+
+<img width="594" height="634" alt="obrazek" src="https://github.com/user-attachments/assets/d44c6bc9-6b23-415a-b277-7b404650889f" />
 
 After it runs you should be left with bunch of separate images in your chosen folder.
 
