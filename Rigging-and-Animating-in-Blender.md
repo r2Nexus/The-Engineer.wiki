@@ -343,7 +343,8 @@ def unregister():
 
 
 if __name__ == "__main__":
-    register()```
+    register()
+```
 
 This should add a little StS2 menu on the right side of your viewport.
 What the options do:
