@@ -29,6 +29,8 @@ Now make another scene that will act as the actual 3D character view:
 
 You can save this scene as something like `myCharacter_view.tscn`.
 
+<img width="800" alt="obrazek" src="https://github.com/user-attachments/assets/ee4aba4a-4ad9-4ee1-9154-0eff11c3820d" />
+
 This scene is the 3D model/camera setup that will later be rendered into the 2D character scene.
 
 ### Re-importing
@@ -41,7 +43,11 @@ If that happens:
 2. Open the import settings.
 3. Click `Reimport`.
 
-This is especially important for your idle animation.
+<img width="950" alt="obrazek" src="https://github.com/user-attachments/assets/6d6c2846-7f2b-4e9e-ae9f-bad18eaa48b8" />
+
+This is also where you can set animations as "looping". Its relevant for your idle. On the left side scroll down untill you find the animation, click it and set it to loop.
+
+<img width="950" alt="obrazek" src="https://github.com/user-attachments/assets/13c8bcf8-f351-4c0d-88cf-620eddab6e33" />
 
 ## Setting Up the Main Scene
 
@@ -61,16 +67,16 @@ Otherwise, make a new 2D scene with this structure:
   * `OrbPos` - `Marker2D`
   * `TalkPos` - `Marker2D`
 
-The exact names matter, because the game/mod tooling expects certain nodes to exist.
+The exact names matter, because the game expects certain nodes to exist.
 
 Roughly speaking:
 
-* `Visuals` contains the visible character setup.
-* `Bounds` controls the clickable/targetable area.
+* `Visuals` contains the visible character setup, you can put whatever you want in here.
+* `Bounds` controls the targetable area and HP bar.
 * `IntentPos` is where enemy intent icons appear.
-* `CenterPos` is the center/reference point of the character.
+* `CenterPos` is the center used for some random things like VFX.
 * `OrbPos` is used for orb positioning.
-* `TalkPos` is used for speech/talk positioning.
+* `TalkPos` is used for talk bubbles.
 
 You will probably need to adjust these markers later so they line up nicely with your character.
 
@@ -92,6 +98,12 @@ Then configure the `SubViewportContainer`:
 * Set anchors preset to `Full Rect`.
 
 Now drag your `myCharacter_view.tscn` scene into the `SubViewport`.
+
+Lastly in the SubViewport toggle `Own World 3D`, by default ViewPorts share the same world, but that would lead to jank with multiplayer. This fixes that.
+
+Also enable Transparent BG
+
+<img width="950" alt="obrazek" src="https://github.com/user-attachments/assets/52113eae-08d2-4cb8-abf4-48880e72640f" />
 
 The final structure should look roughly like this:
 
@@ -118,21 +130,6 @@ If the character is not visible, check:
 * the `SubViewport` is inside the container
 * the 3D scene is actually inside the `SubViewport`
 
-## Camera Setup
-
-The camera is very important because it controls how your 3D model appears as a 2D character.
-
-For this workflow, you want the camera to be:
-
-* `Orthogonal`
-* facing the front of the model
-* far enough away to see the full character
-* using an orthogonal size that frames the character nicely
-
-The goal is that the 3D model looks like a flat 2D character once rendered through the camera.
-
-If the model looks too large or too small, adjust the camera’s orthogonal size rather than randomly scaling the character scene.
-
 ## AnimationTree Setup
 
 The `AnimationTree` is used to control animation playback.
@@ -143,6 +140,8 @@ The exact setup depends on how your character scene and code are structured, but
 2. Assign the correct `AnimationPlayer`.
 3. Enable the `AnimationTree`.
 4. Set up the animation state machine.
+
+<img width="658" height="400" alt="obrazek" src="https://github.com/user-attachments/assets/602d190f-5be7-4523-9b98-47a6fb30734f" />
 
 Transitions going from `idle`
 * Reset - `On`
@@ -177,7 +176,7 @@ A good first test is:
 * idle animation plays
 * the model is positioned correctly
 * target/bounds feel reasonable
-* one attack or cast animation can play
+* attack or cast animation can play
 * nothing explodes
 
 A rough model that works in-game is much more useful than a polished model that doesnt.
