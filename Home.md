@@ -10,7 +10,7 @@ This guide specifically covers the workflow I used, but there are a lot of alter
 
 Even if you decide not to follow my exact approach, I believe this guide should still contain useful information for anyone looking to get into custom character or enemy assets.
 
-<img width="2559" height="1438" alt="obrazek" src="https://github.com/user-attachments/assets/dfb96858-2b07-49aa-bea3-e7b89da85b56" />
+<alt="obrazek" src="https://github.com/user-attachments/assets/dfb96858-2b07-49aa-bea3-e7b89da85b56" />
 
 ## Tools Used
 
