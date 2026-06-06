@@ -70,3 +70,25 @@ You can find the script here:
 [Optional Helper Scripts](Optional-Helper-Scripts#sts2-tool-kit)
 
 Enable the `Make Unlit` option and apply the settings. If you switch to rendered preview mode, the colors may look a bit washed out. This is because Blender’s default color management is set up for more realistic rendering. For this workflow, it is mostly just a Blender preview issue, and the result should look correct once exported to Godot.
+
+## Rigging
+
+Rigging is relatively simple process but it can be a bit tedious. Ill roughly guide you through it but id still heavily recommend watching a guide, such as this one https://www.youtube.com/watch?v=DDeB4tDVCGY
+
+### Placing Bones
+
+Innitially id recomend just placing your bones when looking from your Y axis and getting them positioned "close enough". It doesnt need to be perfect, you just want your joints be in places that make sense.
+
+Your weapon or another object bone shouldnt be paranted to anything. You can later "attach" it to your hand through bone constraints. Its not mandatory but it will make your life nicer when you decide you want your character to drop their weapon whenm they die. You can fix it retroactively with a slightly hacky aproach but it kinda sucks.
+
+### Adjusting
+
+Now you want to adjust the bones to roughlu align with the joints along the Y axes. It doesnt need to be perfect, once again it just has to be close enough. It will most likely look slightly jank and your character will have scoliosis but it doesnt really matter.
+
+You can also make any other adjustments now, this will be acting as your "base" pose that your animations will start from. It will be roughly tour characters idle pose.
+
+### Inverse Kinematics
+
+This is technically optional but it will make your life much nicer when animating. What it does is that it lets you just pose one bone and automatically resolves the remaining ones. I strongly recommend setting iy up for arms and legs as well as any other hard to animate parts such as tails or tentacles.
+
+Once again theres a plenty of guides for this online but if you are comfortable "just sending it" id recommend watching this one www.youtube.com/watch?v=Pt3-mHBCoQk
