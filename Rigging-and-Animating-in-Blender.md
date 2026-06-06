@@ -37,7 +37,7 @@ This is not mandatory, but it can make your life nicer later. For example, if yo
 
 ### Adjusting the Bones
 
-After the rough placement, adjust the bones so they align with the character joints along the depth axis.
+After the rough placement, adjust the bones so they roughly align with the character joints along the depth axis.
 
 Again, it does not need to be perfect. It just needs to be close enough that rotations look reasonable when animated.
 
@@ -106,7 +106,7 @@ I strongly recommend setting up IK for:
 * tentacles
 * other annoying multi-part chains
 
-This is useful for pretty all the animations you will be making.
+This is useful for pretty much all the animations you will be making.
 
 Once again, there are plenty of guides for this online, but if you are comfortable “just sending it”, this short one was useful to me:  
 [Blender 2.8 Inverse Kinematics In 2 Minutes!](https://www.youtube.com/watch?v=Pt3-mHBCoQk)
@@ -115,34 +115,49 @@ Once again, there are plenty of guides for this online, but if you are comfortab
 
 This section will not teach animation from scratch. Instead, it covers habits that make the animations easier to use later in Godot / StS2.
 
-### Use the correct animation names
+### Use the Correct Animation Names
 
 Use the correct animation names from the start. This makes the later Godot setup much less annoying.
 
-You do not necessarily need all of these immediately. Id recommend starting with Idle as it will be the easiest and your other ones will transition to and from it.
+You do not necessarily need all of these immediately. I recommend starting with idle, since it will probably be the easiest animation to make, and your other animations will transition to and from it.
 
-Animations you need:
+Animations you probably want:
+
 * `idle`
 * `attack`
 * `cast`
 * `hurt`
 * `die`
 
+Depending on your setup, the exact names may be different. The important thing is that the animation names in Blender, Godot, and your code/mapping all agree.
+
 ### Idle Loop
 
 Your idle animation should be able to loop forever without an obvious pop.
 
-The easiest way to do this is to make your starting pose and then copying it over to the end of your timeline. Afterwards you add keyframe in the midle that slightly moves the main body up and shifts the limbs a little. You can even add some twist to the torso or head but id keep it subtle, it will make your chaarcter feel more lively.
+The easiest way to do this is to make your starting pose, then copy it to the end of your timeline. Afterwards, add a keyframe in the middle that slightly moves the main body up and shifts the limbs a little.
 
-Also your animation will initally look stiff, but thats what Interpolation options are for. You can experiment with them and you might need to mix them between parts, but the most usefull ones are "Bezier", "Sinusoidal" and "Back". 
+You can also add a small twist to the torso or head, but I would keep it subtle. Small motion can make your character feel more alive, but too much can become distracting.
+
+Your animation will probably look stiff at first, but that is what interpolation options are for. You can experiment with them, and you may need to mix different interpolation types between different parts.
+
+The most useful ones for me were:
+
+* `Bezier`
+* `Sinusoidal`
+* `Back`
 
 ### Attack and Cast Animations
 
-For StS2-style combat, the animation should clearly communicate what the character is doing and need to feel "snappy"
+For StS2-style combat, the animation should clearly communicate what the character is doing and should feel snappy.
 
-As such you sholdnt bother with "smooth transitions", instead position your rig to where it needs to be on the first frame, then do the important motion quickly (3-5 frames) and then finally a brief transition to a roughly neutral position.
+Because of that, I would not worry too much about perfectly smooth transitions inside the action animation itself. Instead, position your rig where it needs to be on the first frame, do the important motion quickly, usually over something like `3–5` frames, and then add a brief transition back to a roughly neutral position.
 
-The ending isnt as important because Godots animation trees allow you to smooth transition between animations.
+The ending is not as important as the action itself, because Godot animation trees can smoothly transition between animations.
+
+An `attack` animation is good for physical attacks, melee swings, gunshots, or anything that should feel like a direct hit.
+
+A `cast` animation is useful for skills, powers, commands, remote effects, or anything that does not really look like a physical attack.
 
 ### Keep Animations Short
 
@@ -150,16 +165,19 @@ You usually do not need super long animations.
 
 Long animations can look cool, but they can also make the character feel slow or awkward in combat. For most actions, a short readable animation is better than a long overly detailed one.
 
-Id recommend getting the timing right first and then polishing it further.
+I recommend getting the timing right first and then polishing it further.
 
 ## Exporting
 
-This is prretty straight forward. But id recommend organizing it a little bit.
+Exporting is pretty straightforward, but I recommend keeping the files organized.
 
-Id recommend the following setup in your mod project:
-* myCharacter
-* * scenes
-* * * models
-* * * * character <- you will export to here
+I recommend something like this in your mod project:
 
-Now for the actual exporting you just want to export it in the glTf 2.0 format, default settings should work perfectly fine.
+* `myCharacter`
+  * `scenes`
+    * `models`
+      * `character`
+
+Export your character model into the `character` folder.
+
+For the actual export, use the `glTF 2.0` format. The default settings should work fine for this workflow.
