@@ -23,7 +23,7 @@ Even if you decide not to follow my exact approach, I believe this guide should 
 
 ## Table of Contents
 
-1. [Introduction](Introduction---Overview)  
+1. [Introduction](Animating-StS2-models-with-Blender-‐-Introduction)  
    The page you are reading right now. Covers the goal of the guide, the tools used, and the basic idea behind the workflow.
 
 2. [Planning Your Asset and Technical Constraints](Planning-Your-Asset-and-Technical-Constraints)  
