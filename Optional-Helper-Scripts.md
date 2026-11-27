@@ -95,11 +95,12 @@ This is useful when you update/export your character parts from Krita and want B
 <summary>Click to expand the script</summary>
 
 ```py
+
 bl_info = {
     "name": "StS2 Tool Kit",
     "author": "lovecMC",
-    "version": (1, 0, 4),
-    "blender": (3, 6, 0),
+    "version": (1, 0, 7),
+    "blender": (5, 2, 0),
     "location": "View3D > Sidebar > StS2",
     "description": "Simple tools for 2D puppet materials and image reloading.",
     "category": "Material",
@@ -111,7 +112,7 @@ import bpy
 class STS2ToolKitSettings(bpy.types.PropertyGroup):
     alpha_threshold: bpy.props.FloatProperty(
         name="Alpha Threshold",
-        description="Lower keeps softer edges. Higher makes cleaner but sharper cutouts.",
+        description="Alpha cutoff for transparent puppet parts",
         default=0.45,
         min=0.0,
         max=1.0,
@@ -135,113 +136,162 @@ class STS2ToolKitSettings(bpy.types.PropertyGroup):
         default=False,
     )
 
-    make_unlit: bpy.props.BoolProperty(
-        name="Make Materials Unlit",
-        description="Rebuild image materials as simple unlit materials",
-        default=False,
-    )
-
 
 def get_materials(context, selected_only):
     found = set()
     objects = context.selected_objects if selected_only else bpy.data.objects
 
     for obj in objects:
-        data = getattr(obj, "data", None)
-        materials = getattr(data, "materials", None)
+        for slot in obj.material_slots:
+            material = slot.material
 
-        if not materials:
-            continue
-
-        for material in materials:
             if material and material.as_pointer() not in found:
                 found.add(material.as_pointer())
                 yield material
 
 
 def find_image_texture(material):
-    if not material.use_nodes or not material.node_tree:
+    if not material.node_tree:
         return None
 
-    for node in material.node_tree.nodes:
-        if node.type == "TEX_IMAGE" and node.image:
-            return node
-
-    return None
-
-
-def apply_basic_material_settings(material, settings):
-    image_nodes_changed = 0
-
-    # Alpha Clip usually exports to Godot as masked / alpha scissor transparency.
-    if hasattr(material, "blend_method"):
-        material.blend_method = "CLIP"
-
-    if hasattr(material, "alpha_threshold"):
-        material.alpha_threshold = settings.alpha_threshold
-
-    # 2D puppet parts usually need to be visible from both sides.
-    if hasattr(material, "use_backface_culling"):
-        material.use_backface_culling = False
-
-    if hasattr(material, "show_transparent_back"):
-        material.show_transparent_back = False
-
-    # Keep the current shader setup. Only change image filtering.
-    if material.use_nodes and material.node_tree:
-        for node in material.node_tree.nodes:
-            if node.type == "TEX_IMAGE" and hasattr(node, "interpolation"):
-                node.interpolation = settings.texture_filtering
-                image_nodes_changed += 1
-
-    return image_nodes_changed
+    return next(
+        (
+            node for node in material.node_tree.nodes
+            if node.type == 'TEX_IMAGE' and node.image
+        ),
+        None,
+    )
 
 
-def make_material_unlit(material, settings):
+def rebuild_material(material, settings):
     old_image_node = find_image_texture(material)
 
     if old_image_node is None:
         return False
 
     image = old_image_node.image
+    extension = old_image_node.extension
 
-    material.use_nodes = True
-    material.blend_method = "CLIP"
-    material.alpha_threshold = settings.alpha_threshold
+    # Preserve explicitly assigned UV maps.
+    uv_map = None
+    vector_input = old_image_node.inputs['Vector']
 
-    if hasattr(material, "use_backface_culling"):
-        material.use_backface_culling = False
+    if vector_input.is_linked:
+        uv_node = vector_input.links[0].from_node
 
-    if hasattr(material, "show_transparent_back"):
-        material.show_transparent_back = False
+        if uv_node.type == 'UVMAP':
+            uv_map = uv_node.uv_map
+
+    material.surface_render_method = 'DITHERED'
+    material.use_backface_culling = False
 
     nodes = material.node_tree.nodes
     links = material.node_tree.links
+
     nodes.clear()
 
-    image_node = nodes.new("ShaderNodeTexImage")
-    image_node.location = (-400, 0)
+    # Image texture
+    image_node = nodes.new('ShaderNodeTexImage')
+    image_node.location = (-850, 100)
     image_node.image = image
+    image_node.extension = extension
     image_node.interpolation = settings.texture_filtering
 
-    transparent_node = nodes.new("ShaderNodeBsdfTransparent")
-    transparent_node.location = (-150, 100)
+    if uv_map is not None:
+        uv_node = nodes.new('ShaderNodeUVMap')
+        uv_node.uv_map = uv_map
+        uv_node.location = (-1100, 100)
 
-    unlit_node = nodes.new("ShaderNodeBackground")
-    unlit_node.location = (-150, -100)
-    unlit_node.inputs["Strength"].default_value = 1.0
+        links.new(
+            uv_node.outputs['UV'],
+            image_node.inputs['Vector'],
+        )
 
-    mix_node = nodes.new("ShaderNodeMixShader")
-    mix_node.location = (100, 0)
+    # Emission shader
+    emission_node = nodes.new('ShaderNodeEmission')
+    emission_node.location = (-550, 100)
+    emission_node.inputs['Strength'].default_value = 1.0
 
-    output_node = nodes.new("ShaderNodeOutputMaterial")
-    output_node.location = (350, 0)
+    links.new(
+        image_node.outputs['Color'],
+        emission_node.inputs['Color'],
+    )
 
-    links.new(image_node.outputs["Alpha"], mix_node.inputs["Fac"])
-    links.new(transparent_node.outputs["BSDF"], mix_node.inputs[1])
-    links.new(image_node.outputs["Color"], unlit_node.inputs["Color"])
-    links.new(unlit_node.outputs["Background"], mix_node.inputs[2])
-    links.new(mix_node.outputs["Shader"], output_node.inputs["Surface"])
+    # Light Path for glTF unlit material detection
+    light_path_node = nodes.new('ShaderNodeLightPath')
+    light_path_node.location = (-850, 450)
+
+    camera_mix = nodes.new('ShaderNodeMixShader')
+    camera_mix.location = (-300, 100)
+    camera_mix.label = 'StS2 Unlit'
+
+    links.new(
+        light_path_node.outputs['Is Camera Ray'],
+        camera_mix.inputs[0],
+    )
+
+    links.new(
+        emission_node.outputs['Emission'],
+        camera_mix.inputs[2],
+    )
+
+    # Alpha cutoff: alpha < threshold
+    cutoff_node = nodes.new('ShaderNodeMath')
+    cutoff_node.operation = 'LESS_THAN'
+    cutoff_node.label = 'StS2 Alpha Cutoff'
+    cutoff_node.location = (-550, -300)
+    cutoff_node.inputs[1].default_value = settings.alpha_threshold
+
+    links.new(
+        image_node.outputs['Alpha'],
+        cutoff_node.inputs[0],
+    )
+
+    # Invert cutoff: 1 - (alpha < threshold)
+    invert_node = nodes.new('ShaderNodeMath')
+    invert_node.operation = 'SUBTRACT'
+    invert_node.label = 'StS2 Alpha Invert'
+    invert_node.location = (-300, -300)
+    invert_node.inputs[0].default_value = 1.0
+
+    links.new(
+        cutoff_node.outputs[0],
+        invert_node.inputs[1],
+    )
+
+    # Transparent shader
+    transparent_node = nodes.new('ShaderNodeBsdfTransparent')
+    transparent_node.location = (-300, 350)
+
+    # Combine unlit color and transparency
+    alpha_mix = nodes.new('ShaderNodeMixShader')
+    alpha_mix.location = (0, 100)
+    alpha_mix.label = 'StS2 Transparency'
+
+    links.new(
+        invert_node.outputs[0],
+        alpha_mix.inputs[0],
+    )
+
+    links.new(
+        transparent_node.outputs['BSDF'],
+        alpha_mix.inputs[1],
+    )
+
+    links.new(
+        camera_mix.outputs['Shader'],
+        alpha_mix.inputs[2],
+    )
+
+    # Material output
+    output_node = nodes.new('ShaderNodeOutputMaterial')
+    output_node.location = (250, 100)
+    output_node.is_active_output = True
+
+    links.new(
+        alpha_mix.outputs['Shader'],
+        output_node.inputs['Surface'],
+    )
 
     return True
 
@@ -250,15 +300,19 @@ def apply_material_settings(context, settings):
     changed = 0
     skipped = 0
 
-    for material in get_materials(context, settings.selected_only):
-        if settings.make_unlit:
-            if make_material_unlit(material, settings):
-                changed += 1
-            else:
-                skipped += 1
-        else:
-            apply_basic_material_settings(material, settings)
+    materials = list(
+        get_materials(context, settings.selected_only)
+    )
+
+    for material in materials:
+        print(f"StS2: Rebuilding {material.name}", flush=True)
+
+        if rebuild_material(material, settings):
             changed += 1
+        else:
+            skipped += 1
+
+        print(f"StS2: Finished {material.name}", flush=True)
 
     return changed, skipped
 
@@ -268,18 +322,12 @@ def reload_images(context):
     skipped = 0
 
     for image in bpy.data.images:
-        is_external_file = (
-            image.source == "FILE"
-            and image.filepath
-            and image.packed_file is None
-        )
-
-        if not is_external_file:
-            skipped += 1
-            continue
-
-        # Do not overwrite unsaved image edits made inside Blender.
-        if image.is_dirty:
+        if (
+            image.source != 'FILE'
+            or not image.filepath
+            or image.packed_file is not None
+            or image.is_dirty
+        ):
             skipped += 1
             continue
 
@@ -297,73 +345,81 @@ def reload_images(context):
 
 
 class STS2_OT_apply_material_settings(bpy.types.Operator):
-    bl_idname = "sts2.apply_material_settings"
-    bl_label = "Apply Material Settings"
-    bl_description = "Apply alpha clip, texture filtering, and optionally make materials unlit"
-    bl_options = {"REGISTER", "UNDO"}
+    bl_idname = 'sts2.apply_material_settings'
+    bl_label = 'Apply Material Settings'
+    bl_description = (
+        'Rebuild textured materials with glTF-compatible '
+        'unlit shading and alpha clipping'
+    )
+    bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
         settings = context.scene.sts2_tool_kit
-        changed, skipped = apply_material_settings(context, settings)
 
-        if changed == 0:
-            self.report({"WARNING"}, "No materials found.")
-            return {"CANCELLED"}
+        changed, skipped = apply_material_settings(
+            context,
+            settings,
+        )
 
-        if settings.make_unlit:
-            self.report(
-                {"INFO"},
-                f"Updated {changed} unlit material(s). Skipped {skipped}.",
-            )
-        else:
-            self.report(
-                {"INFO"},
-                f"Updated {changed} material(s).",
-            )
+        self.report(
+            {'INFO'} if changed else {'WARNING'},
+            f'Updated {changed} material(s). Skipped {skipped}.',
+        )
 
-        return {"FINISHED"}
+        return {'FINISHED'} if changed else {'CANCELLED'}
 
 
 class STS2_OT_reload_images(bpy.types.Operator):
-    bl_idname = "sts2.reload_images"
-    bl_label = "Reload Images"
-    bl_description = "Reload images and apply the current material settings"
-    bl_options = {"REGISTER", "UNDO"}
+    bl_idname = 'sts2.reload_images'
+    bl_label = 'Reload Images'
+    bl_description = 'Reload images and rebuild materials'
+    bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
         settings = context.scene.sts2_tool_kit
 
         reloaded, image_skipped = reload_images(context)
-        changed, material_skipped = apply_material_settings(context, settings)
 
-        self.report(
-            {"INFO"},
-            f"Reloaded {reloaded} image(s). Updated {changed} material(s).",
+        changed, material_skipped = apply_material_settings(
+            context,
+            settings,
         )
 
-        return {"FINISHED"}
+        self.report(
+            {'INFO'},
+            f'Reloaded {reloaded} image(s), skipped {image_skipped}. '
+            f'Updated {changed} material(s), skipped {material_skipped}.',
+        )
+
+        return {'FINISHED'}
 
 
 class STS2_PT_tool_kit(bpy.types.Panel):
-    bl_label = "StS2 Tool Kit"
-    bl_idname = "STS2_PT_tool_kit"
-    bl_space_type = "VIEW_3D"
-    bl_region_type = "UI"
-    bl_category = "StS2"
+    bl_label = 'StS2 Tool Kit'
+    bl_idname = 'STS2_PT_tool_kit'
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+    bl_category = 'StS2'
 
     def draw(self, context):
         layout = self.layout
         settings = context.scene.sts2_tool_kit
 
-        layout.prop(settings, "alpha_threshold")
-        layout.prop(settings, "texture_filtering")
-        layout.prop(settings, "selected_only")
-        layout.prop(settings, "make_unlit")
+        layout.prop(settings, 'alpha_threshold')
+        layout.prop(settings, 'texture_filtering')
+        layout.prop(settings, 'selected_only')
 
         layout.separator()
 
-        layout.operator("sts2.apply_material_settings", icon="MATERIAL")
-        layout.operator("sts2.reload_images", icon="FILE_REFRESH")
+        layout.operator(
+            'sts2.apply_material_settings',
+            icon='MATERIAL',
+        )
+
+        layout.operator(
+            'sts2.reload_images',
+            icon='FILE_REFRESH',
+        )
 
 
 classes = (
@@ -375,6 +431,16 @@ classes = (
 
 
 def register():
+    # Allow repeated execution from Blender's Text Editor.
+    if hasattr(bpy.types.Scene, 'sts2_tool_kit'):
+        del bpy.types.Scene.sts2_tool_kit
+
+    for cls in reversed(classes):
+        old_class = getattr(bpy.types, cls.__name__, None)
+
+        if old_class is not None:
+            bpy.utils.unregister_class(old_class)
+
     for cls in classes:
         bpy.utils.register_class(cls)
 
@@ -384,13 +450,14 @@ def register():
 
 
 def unregister():
-    del bpy.types.Scene.sts2_tool_kit
+    if hasattr(bpy.types.Scene, 'sts2_tool_kit'):
+        del bpy.types.Scene.sts2_tool_kit
 
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     register()
 ```
 
